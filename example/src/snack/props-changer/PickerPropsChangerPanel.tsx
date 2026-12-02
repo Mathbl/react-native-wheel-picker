@@ -32,12 +32,14 @@ const PickerPropsChangerPanel = ({
     enabledSound,
     enabledImpact,
     readOnly,
+    infinite,
     enableScrollByTapOnItem,
     visibleItemCount,
     toggleVirtualized,
     toggleSound,
     toggleImpact,
     toggleReadOnly,
+    toggleInfinite,
     toggleScrollByTapOnItem,
     changeVisibleItemCount,
   } = usePickerPropsChanger();
@@ -81,6 +83,12 @@ const PickerPropsChangerPanel = ({
         title={'readOnly'}
         value={readOnly}
         onToggle={toggleReadOnly}
+      />
+      <Divider />
+      <ListItemCheckBox
+        title={'infinite'}
+        value={infinite}
+        onToggle={toggleInfinite}
       />
       <Divider />
       <ListItemCheckBox

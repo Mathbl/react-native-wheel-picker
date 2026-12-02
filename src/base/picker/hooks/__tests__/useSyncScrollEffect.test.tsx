@@ -203,6 +203,21 @@ describe('useSyncScrollEffect', () => {
     hook.unmount();
   });
 
+  test('scrolls to the list index from toListIndex', () => {
+    const hook = renderHook({toListIndex: (valueIndex) => valueIndex + 100});
+
+    hook.activeIndexRef.current = 1;
+    hook.update({value: 'two', valueIndex: 2});
+
+    flushTimers();
+    expect(hook.scrollToIndex).toHaveBeenCalledWith({
+      index: 102,
+      animated: true,
+    });
+
+    hook.unmount();
+  });
+
   test('replaces an old delayed sync with a new immediate one', () => {
     const hook = renderHook();
 

@@ -3,6 +3,7 @@ import type {PickerProps, RenderList} from '@implementation/base';
 import Picker, {type PickerItem} from '@implementation/base';
 import type {AdditionalProps} from './VirtualizedList';
 import VirtualizedList from './VirtualizedList';
+import {INFINITE_VIRTUALIZED_MIN_ITEMS_PER_SIDE} from '../../base/picker/infinite';
 
 export type WithVirtualizedProps<ItemT extends PickerItem<any>> =
   AdditionalProps & PickerProps<ItemT>;
@@ -21,7 +22,13 @@ const withVirtualized = (
   const Wrapper = <ItemT extends PickerItem<any>>(
     props: WithVirtualizedProps<ItemT>,
   ) => {
-    return <Picker {...props} renderList={renderList} />;
+    return (
+      <Picker
+        _infiniteMinItemsPerSide={INFINITE_VIRTUALIZED_MIN_ITEMS_PER_SIDE}
+        {...props}
+        renderList={renderList}
+      />
+    );
   };
 
   // @ts-ignore

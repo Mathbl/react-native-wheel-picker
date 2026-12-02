@@ -29,6 +29,7 @@ const withPropsChanger = <
     | 'enableScrollByTapOnItem'
     | 'visibleItemCount'
     | 'readOnly'
+    | 'infinite'
     | 'onValueChanged'
     | 'onValueChanging'
   >,
@@ -42,6 +43,7 @@ const withPropsChanger = <
     const {
       enabledVirtualized,
       readOnly,
+      infinite,
       visibleItemCount,
       enableScrollByTapOnItem,
     } = usePickerPropsChanger();
@@ -67,6 +69,7 @@ const withPropsChanger = <
       <ResultComponent
         visibleItemCount={visibleItemCount}
         readOnly={readOnly}
+        infinite={infinite}
         enableScrollByTapOnItem={enableScrollByTapOnItem}
         {...(restProps as PropsT)}
         onValueChanging={onValueChanging}

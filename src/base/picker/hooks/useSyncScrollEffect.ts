@@ -4,6 +4,7 @@ import {useEffectWithDynamicDepsLength} from '@utils/react';
 import type {ListMethods} from '../../types';
 
 const SYNC_SCROLL_DELAY_MS = 100;
+const defaultToListIndex = (valueIndex: number) => valueIndex;
 
 const useSyncScrollEffect = ({
   listRef,
@@ -13,6 +14,7 @@ const useSyncScrollEffect = ({
   activeIndexRef,
   touching,
   enableSyncScrollAfterScrollEnd,
+  toListIndex = defaultToListIndex,
 }: {
   listRef: RefObject<ListMethods | null>;
   value: unknown;
@@ -21,6 +23,8 @@ const useSyncScrollEffect = ({
   activeIndexRef: RefObject<number>;
   touching: boolean;
   enableSyncScrollAfterScrollEnd: boolean;
+  /** Converts the value index (index in data) to the list index to scroll to. */
+  toListIndex?: (valueIndex: number) => number;
 }) => {
   const timeoutId = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -44,7 +48,10 @@ const useSyncScrollEffect = ({
       return;
     }
 
-    listRef.current.scrollToIndex({index: valueIndex, animated: true});
+    listRef.current.scrollToIndex({
+      index: toListIndex(valueIndex),
+      animated: true,
+    });
   });
 
   const scheduleSyncScroll = useStableCallback((delay: number) => {

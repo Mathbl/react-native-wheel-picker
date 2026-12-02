@@ -7,6 +7,7 @@ import {Divider, PickerScreenViewContainer} from '../../ui-base';
 import {
   PickerPropsChangerPanel,
   PickerPropsChangerProvider,
+  usePickerPropsChanger,
 } from '../../props-changer';
 import withPropsChanger from '../../props-changer/withPropsChanger';
 import LocaleRow, {LOCALE_DEFAULT} from './LocaleRow';
@@ -29,6 +30,18 @@ const generateRandomDate = (): string => {
 
 const ExampleDatePicker = withPropsChanger(DatePicker);
 
+// The year has a range, so only the date and the month can be infinite.
+const InfiniteDate = () => {
+  const {infinite} = usePickerPropsChanger();
+  return <DatePicker.Date infinite={infinite} />;
+};
+const InfiniteMonth = () => {
+  const {infinite} = usePickerPropsChanger();
+  return <DatePicker.Month infinite={infinite} />;
+};
+const renderDate = () => <InfiniteDate />;
+const renderMonth = () => <InfiniteMonth />;
+
 const SimpleDatePickerScreen = () => {
   const [date, setDate] = useState('2025-02-02');
   const [locale, setLocale] = useState(LOCALE_DEFAULT);
@@ -47,6 +60,8 @@ const SimpleDatePickerScreen = () => {
             onDateChanged={onDateChanged}
             locale={locale}
             minDate={'2000-01-05'}
+            renderDate={renderDate}
+            renderMonth={renderMonth}
           />
           <Text>value: "{date}"</Text>
           <View style={{flexDirection: 'row'}}>

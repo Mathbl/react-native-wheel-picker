@@ -14,6 +14,7 @@ type PickerConfig = {
   enabledVirtualized: boolean;
   enableScrollByTapOnItem: boolean;
   readOnly: boolean;
+  infinite: boolean;
   visibleItemCount: number;
 };
 
@@ -23,6 +24,7 @@ type ContextVal = {
   toggleVirtualized: () => void;
   toggleScrollByTapOnItem: () => void;
   toggleReadOnly: () => void;
+  toggleInfinite: () => void;
   changeVisibleItemCount: (count: number) => void;
 } & PickerConfig;
 
@@ -45,6 +47,7 @@ const PickerPropsChangerProvider = ({children}: PropsWithChildren) => {
     enabledVirtualized: false,
     enableScrollByTapOnItem: true,
     readOnly: false,
+    infinite: false,
     visibleItemCount: 5,
   }));
   const toggleSound = useStableCallback(() => {
@@ -73,6 +76,12 @@ const PickerPropsChangerProvider = ({children}: PropsWithChildren) => {
       readOnly: !prev.readOnly,
     }));
   });
+  const toggleInfinite = useStableCallback(() => {
+    setConfig((prev) => ({
+      ...prev,
+      infinite: !prev.infinite,
+    }));
+  });
   const toggleScrollByTapOnItem = useStableCallback(() => {
     setConfig((prev) => ({
       ...prev,
@@ -95,6 +104,7 @@ const PickerPropsChangerProvider = ({children}: PropsWithChildren) => {
     toggleVirtualized,
     toggleScrollByTapOnItem,
     toggleReadOnly,
+    toggleInfinite,
     changeVisibleItemCount,
   });
 

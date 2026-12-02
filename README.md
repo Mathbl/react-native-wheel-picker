@@ -271,6 +271,7 @@ const App = () => {
 - ```width?``` [number | string] - width of picker.
 - ```readOnly?``` [boolean] - read only mode.
 - ```enableScrollByTapOnItem?``` [boolean] - allow scrolling by tap on an item (default = false)
+- ```infinite?``` [boolean] - loop the data: after the last item, the wheel shows the first item again (default = false). See [Infinite mode](#Infinite-mode).
 - ```extraValues?``` [unknown[]] - external values on which the Picker depends. Can be used as a forced trigger for scroll synchronization, even if it is active
 - ```testID?``` [string] - Used to locate this component in end-to-end tests.
 - ```onValueChanging?``` [function] - An event that is triggered when the value is changing.
@@ -287,6 +288,30 @@ const App = () => {
 - ```scrollEventThrottle?``` [object | array] - [original](https://reactnative.dev/docs/scrollview#scrolleventthrottle-ios)
 - ```disableIntervalMomentum?``` [boolean] - When set to `true`, the scroll view stops on the next snap point relative to the release position instead of carrying through with momentum. Useful as an opt-in workaround for a [react-native bug](https://github.com/facebook/react-native/issues/29922) where some older Android OEM devices (e.g. vivo / Oppo) produce erratic snap behavior. Defaults to React Native's default (off).
 
+
+#### Infinite mode
+When ```infinite``` is ```true```, the picker renders several copies of ```data```. When the wheel stops near an edge of the list, the picker moves it without animation to the same item near the central copy, so the user can always scroll in the two directions.
+
+- ```onValueChanging```, ```onValueChanged``` and ```renderItem``` receive the index in ```data```.
+- ```renderItemContainer``` receives the index in the rendered list, because it uses this index to animate and scroll the item.
+- The picker renders at least 100 items on each side of the central copy. For large data, use [withVirtualized](#withVirtualized): it renders only the visible items, so it uses more copies (at least 5000 items on each side) and the wheel moves very rarely.
+- The picker clips its content (```overflow: 'hidden'```).
+- The default item container animates from the scroll offset modulo the length of the copies, so the move is not visible. A custom ```renderItemContainer``` that animates from ```useScrollContentOffset()``` can show an empty frame on Android when the wheel moves.
+
+```jsx
+<WheelPicker data={data} value={value} infinite={true} />
+```
+
+To loop the date and the month of a [DatePicker](#DatePicker), use the subcomponents:
+
+```jsx
+<DatePicker
+  date={date}
+  onDateChanged={({date}) => setDate(date)}
+  renderDate={() => <DatePicker.Date infinite={true} />}
+  renderMonth={() => <DatePicker.Month infinite={true} />}
+/>
+```
 
 #### usePickerItemHeight
 This hook returns the item height which was passed via props.
